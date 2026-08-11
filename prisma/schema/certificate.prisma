@@ -1,0 +1,21 @@
+model Certificate {
+  id String @id @default(uuid())
+
+  studentId String
+  courseId  String
+
+  student User @relation(fields: [studentId], references: [id])
+
+  course Course @relation(fields: [courseId], references: [id])
+
+  certificateNo String @unique
+
+  certificateUrl String?
+  publicId       String?
+
+  issuedAt DateTime @default(now())
+
+  @@unique([studentId, courseId])
+  @@index([studentId])
+  @@index([courseId])
+}

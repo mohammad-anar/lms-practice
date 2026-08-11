@@ -1,0 +1,35 @@
+
+model Payment {
+  id String @id @default(uuid())
+
+  studentId String
+  courseId  String
+
+  student User @relation(fields: [studentId], references: [id])
+
+  course Course @relation(fields: [courseId], references: [id])
+
+  amount   Decimal @db.Decimal(10, 2)
+  currency String  @default("BDT")
+
+  method PaymentMethod
+  status PaymentStatus @default(PENDING)
+
+  transactionId     String? @unique
+  bankTransactionId String?
+
+  sslSessionKey   String?
+  sslValidationId String?
+
+  gatewayResponse Json?
+
+  paidAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([studentId])
+  @@index([courseId])
+  @@index([status])
+  @@index([transactionId])
+}

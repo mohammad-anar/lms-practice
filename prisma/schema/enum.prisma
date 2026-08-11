@@ -1,13 +1,123 @@
 enum UserRole {
-    USER
-    PATIENT
-    DOCTOR
-    ADMIN
+  STUDENT
+  INSTRUCTOR
+  ADMIN
+  SUPER_ADMIN
 }
 
 enum UserStatus {
-    ACTIVE
-    INACTIVE
-    DELETED
+  ACTIVE
+  INACTIVE
+  SUSPENDED
+  DELETED
 }
 
+
+enum CourseStatus {
+  DRAFT
+  PENDING_REVIEW
+  PUBLISHED
+  UNPUBLISHED
+  ARCHIVED
+}
+
+enum CourseLevel {
+  BEGINNER
+  INTERMEDIATE
+  ADVANCED
+  ALL_LEVELS
+}
+
+enum LessonType {
+  VIDEO
+  ARTICLE
+  QUIZ
+  ASSIGNMENT
+  LIVE
+}
+
+
+
+enum VideoProcessingStatus {
+  PENDING
+  PROCESSING
+  READY
+  FAILED
+}
+
+
+enum VideoJobStatus {
+  QUEUED
+  PROCESSING
+  COMPLETED
+  FAILED
+}
+
+
+enum QuestionType {
+  SINGLE_CHOICE
+  MULTIPLE_CHOICE
+  TRUE_FALSE
+  SHORT_ANSWER
+}
+
+
+enum SubmissionStatus {
+  SUBMITTED
+  REVIEWING
+  GRADED
+  REJECTED
+}
+
+
+enum ConversationStatus {
+  OPEN
+  CLOSED
+}
+
+enum AuditAction {
+  CREATE
+  UPDATE
+  DELETE
+  LOGIN
+  LOGOUT
+  PAYMENT
+  ENROLLMENT
+  PUBLISH
+  UNPUBLISH
+}
+
+
+enum EnrollmentStatus {
+  ACTIVE
+  COMPLETED
+  CANCELLED
+  EXPIRED
+}
+
+
+enum NotificationType {
+  COURSE
+  PAYMENT
+  ENROLLMENT
+  QUIZ
+  ASSIGNMENT
+  CERTIFICATE
+  SYSTEM
+  CHAT
+}
+
+enum PaymentStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  FAILED
+  CANCELLED
+  REFUNDED
+}
+
+enum PaymentMethod {
+  SSLCOMMERZ
+  CASH
+  OTHER
+}

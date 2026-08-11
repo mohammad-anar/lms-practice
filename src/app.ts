@@ -8,7 +8,6 @@ import { getIO } from "./helpers/socketHelper.js";
 
 const app: Application = express();
 const corsOrigins = config.cors_origin as string;
-console.log(corsOrigins.split(","))
 app.use(
   cors({
     origin: corsOrigins.split(","),

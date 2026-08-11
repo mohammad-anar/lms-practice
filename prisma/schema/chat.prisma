@@ -1,0 +1,63 @@
+
+
+model Conversation {
+  id String @id @default(uuid())
+
+  studentId String
+  adminId   String?
+
+  student User @relation("StudentConversations", fields: [studentId], references: [id])
+
+  admin User? @relation("AdminConversations", fields: [adminId], references: [id])
+
+  status ConversationStatus @default(OPEN)
+
+  lastMessageAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  messages Message[]
+
+  @@index([studentId])
+  @@index([adminId])
+  @@index([status])
+}
+
+enum MessageType {
+  TEXT
+  IMAGE
+  FILE
+  SYSTEM
+}
+
+model Message {
+  id String @id @default(uuid())
+
+  conversationId String
+  senderId       String
+  receiverId     String?
+
+  conversation Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  sender User @relation("SentMessages", fields: [senderId], references: [id])
+
+  receiver User? @relation("ReceivedMessages", fields: [receiverId], references: [id])
+
+  type MessageType @default(TEXT)
+
+  content String?
+
+  fileUrl      String?
+  filePublicId String?
+
+  isRead Boolean   @default(false)
+  readAt DateTime?
+
+  createdAt DateTime @default(now())
+
+  @@index([conversationId, createdAt])
+  @@index([senderId])
+  @@index([receiverId])
+}
+

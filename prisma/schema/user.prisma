@@ -1,19 +1,58 @@
 model User {
-    id                 String     @id @default(cuid())
-    name               String?
-    email              String     @unique
-    phone              String?
-    password           String
-    avatar             String?
-    role               UserRole   @default(PATIENT)
-    isVerified         Boolean    @default(false)
-    needPasswordChange Boolean    @default(true)
-    status             UserStatus @default(ACTIVE)
-    createdAt          DateTime   @default(now())
-    updatedAt          DateTime   @updatedAt
+    id        String     @id @default(uuid())
+    name      String
+    email     String     @unique
+    phone     String?    @unique
+    password  String
+    avatarUrl String?
+    bio       String?
+    role      UserRole   @default(STUDENT)
+    status    UserStatus @default(ACTIVE)
 
-    posts              Post[]
+    emailVerified Boolean @default(false)
+    phoneVerified Boolean @default(false)
 
-    @@map("users")
+    lastLoginAt DateTime?
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    instructorCourses Course[]               @relation("CourseInstructor")
+    enrollments       Enrollment[]
+    progress          LessonProgress[]
+    quizAttempts      QuizAttempt[]
+    assignments       AssignmentSubmission[]
+    payments          Payment[]
+    certificates      Certificate[]
+    reviews           CourseReview[]
+    wishlists         Wishlist[]
+
+    notifications    Notification[]
+    sentMessages     Message[]      @relation("SentMessages")
+    receivedMessages Message[]      @relation("ReceivedMessages")
+
+    conversationsAsStudent Conversation[] @relation("StudentConversations")
+    conversationsAsAdmin   Conversation[] @relation("AdminConversations")
+
+    auditLogs AuditLog[]
+
+    @@index([role])
+    @@index([status])
+    @@index([createdAt])
 }
 
+model Wishlist {
+    id String @id @default(uuid())
+
+    studentId String
+    courseId  String
+
+    student User @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+    course Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+    createdAt DateTime @default(now())
+
+    @@unique([studentId, courseId])
+    @@index([studentId])
+}
